@@ -23,7 +23,116 @@ The feature selection techniques used are:
 2.Wrapper Method
 3.Embedded Method
 
-# CODING AND OUTPUT:
-       # INCLUDE YOUR CODING AND OUTPUT SCREENSHOTS HERE
-# RESULT:
-       # INCLUDE YOUR RESULT HERE
+# CODING:
+```
+import pandas as pd
+import seaborn as sns
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+from sklearn.preprocessing import Normalizer, MaxAbsScaler, RobustScaler
+
+data = sns.load_dataset('titanic')
+
+df = data[['age', 'fare', 'sibsp', 'parch']].copy()
+df = df.fillna(df.median())
+
+# Min-Max Scaling
+minmax = MinMaxScaler()
+minmax_df = pd.DataFrame(minmax.fit_transform(df), columns=df.columns)
+
+# Standard Scaling
+standard = StandardScaler()
+standard_df = pd.DataFrame(standard.fit_transform(df), columns=df.columns)
+
+# Normalization
+normalizer = Normalizer()
+normal_df = pd.DataFrame(normalizer.fit_transform(df), columns=df.columns)
+
+# MaxAbs Scaling
+maxabs = MaxAbsScaler()
+maxabs_df = pd.DataFrame(maxabs.fit_transform(df), columns=df.columns)
+
+# Robust Scaling
+robust = RobustScaler()
+robust_df = pd.DataFrame(robust.fit_transform(df), columns=df.columns)
+
+print("Original Data:\n", df.head())
+print("\nMin-Max Scaling:\n", minmax_df.head())
+print("\nStandard Scaling:\n", standard_df.head())
+print("\nNormalization:\n", normal_df.head())
+print("\nMaxAbs Scaling:\n", maxabs_df.head())
+print("\nRobust Scaling:\n", robust_df.head())
+
+
+import pandas as pd
+import seaborn as sns
+
+from sklearn.preprocessing import StandardScaler
+from sklearn.feature_selection import RFE, SelectFromModel
+from sklearn.linear_model import LogisticRegression
+
+# 1. Load Titanic Dataset
+data = sns.load_dataset('titanic')
+
+# 2. Select all features and target
+df = data.dropna(subset=['survived']).copy()
+
+# Convert categorical columns into numerical columns
+X = pd.get_dummies(
+    df.drop('survived', axis=1),
+    drop_first=True
+)
+
+y = df['survived']
+
+# 3. Handle missing values
+X = X.fillna(X.median())
+
+# 4. Scale features
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# 5. RFE Feature Selection
+model = LogisticRegression(max_iter=1000)
+
+rfe = RFE(model, n_features_to_select=5)
+rfe.fit(X_scaled, y)
+
+print("RFE:", X.columns[rfe.get_support()].tolist())
+
+# 6. L1 (Lasso) Feature Selection
+lasso = SelectFromModel(
+    LogisticRegression(penalty='l1',
+                       solver='liblinear',
+                       max_iter=1000)
+)
+
+lasso.fit(X_scaled, y)
+
+print("L1 Selection:", X.columns[lasso.get_support()].tolist())
+
+# 7. L2 (Ridge) Feature Selection
+ridge = SelectFromModel(
+    LogisticRegression(penalty='l2',
+                       solver='liblinear',
+                       max_iter=1000),
+    threshold='median'
+)
+
+ridge.fit(X_scaled, y)
+
+print("L2 Selection:", X.columns[ridge.get_support()].tolist())
+
+
+```
+
+
+## OUTPUT:
+<img width="339" height="305" alt="image" src="https://github.com/user-attachments/assets/1b61b805-0f7f-4e22-b34e-aa21e9f242ea" />
+<img width="369" height="311" alt="image" src="https://github.com/user-attachments/assets/5037aee8-20d6-4834-a15e-e81de06b9e2e" />
+<img width="851" height="83" alt="image" src="https://github.com/user-attachments/assets/26deb065-56ee-4676-a579-ee46c417b2bc" />
+
+
+## RESULT:
+The given data and perform Feature Scaling and Feature Selection process and save the
+data to a file has been successfully verified.
+       
