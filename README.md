@@ -62,7 +62,15 @@ print("\nNormalization:\n", normal_df.head())
 print("\nMaxAbs Scaling:\n", maxabs_df.head())
 print("\nRobust Scaling:\n", robust_df.head())
 
+```
+## OUTPUT:
+<img width="339" height="305" alt="image" src="https://github.com/user-attachments/assets/1b61b805-0f7f-4e22-b34e-aa21e9f242ea" /> 
 
+<img width="369" height="311" alt="image" src="https://github.com/user-attachments/assets/5037aee8-20d6-4834-a15e-e81de06b9e2e" />  
+
+## FEATURE SELECTION:
+
+```
 import pandas as pd
 import seaborn as sns
 
@@ -121,17 +129,9 @@ ridge = SelectFromModel(
 ridge.fit(X_scaled, y)
 
 print("L2 Selection:", X.columns[ridge.get_support()].tolist())
-
-
 ```
 
-
 ## OUTPUT:
-
-<img width="339" height="305" alt="image" src="https://github.com/user-attachments/assets/1b61b805-0f7f-4e22-b34e-aa21e9f242ea" />   
-
-<img width="369" height="311" alt="image" src="https://github.com/user-attachments/assets/5037aee8-20d6-4834-a15e-e81de06b9e2e" />  
-
 <img width="851" height="83" alt="image" src="https://github.com/user-attachments/assets/26deb065-56ee-4676-a579-ee46c417b2bc" />  
 
 
